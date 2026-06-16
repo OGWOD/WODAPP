@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The OG WOD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="topbar" aria-label="WOD controls">
+        <div>
+          <p id="programKicker" class="eyebrow">6-week CrossFit cycle</p>
+          <h1>The OG WOD</h1>
+        </div>
+        <div class="controls">
+          <fieldset class="mode-switch" aria-label="Training style">
+            <legend>Training style</legend>
+            <label>
+              <input type="radio" name="programMode" value="crossfit" checked />
+              <span>CrossFit</span>
+            </label>
+            <label>
+              <input type="radio" name="programMode" value="hyrox" />
+              <span>Hyrox</span>
+            </label>
+            <label>
+              <input type="radio" name="programMode" value="rehab" />
+              <span>Rehab</span>
+            </label>
+          </fieldset>
+          <label id="cycleStartField" class="control-field">
+            <span>Cycle start</span>
+            <input id="cycleStart" type="date" />
+          </label>
+          <label class="control-field">
+            <span>Training date</span>
+            <input id="trainingDate" type="date" />
+          </label>
+        </div>
+      </section>
+
+      <section class="summary-band" aria-label="Selected day summary">
+        <div class="summary-copy">
+          <p id="cycleLabel" class="eyebrow">Week 1 - Day 1</p>
+          <h2 id="sessionTitle">Strength + WOD</h2>
+          <p id="sessionIntent">Progressive CrossFit session.</p>
+        </div>
+        <div class="summary-actions" aria-label="Date navigation">
+          <button id="prevDay" class="icon-button" type="button" aria-label="Previous day" title="Previous day">&lt;</button>
+          <button id="todayButton" class="text-button" type="button">Today</button>
+          <button id="nextDay" class="icon-button" type="button" aria-label="Next day" title="Next day">&gt;</button>
+        </div>
+      </section>
+
+      <section class="progress-strip" aria-label="Cycle progress">
+        <div class="progress-meta">
+          <span id="phaseLabel">Phase</span>
+          <span id="progressLabel">0% complete</span>
+        </div>
+        <div class="progress-track"><div id="progressFill"></div></div>
+      </section>
+
+      <section class="session-grid" aria-label="Daily training session">
+        <article class="session-card warmup-card">
+          <div class="card-head">
+            <div>
+              <p class="eyebrow">10 minutes</p>
+              <h3>Warm-Up</h3>
+            </div>
+            <span class="focus-chip">Prep</span>
+          </div>
+          <div id="warmupContent" class="block-content"></div>
+        </article>
+
+        <article class="session-card strength-card">
+          <div class="card-head">
+            <div>
+              <p class="eyebrow">30 minutes</p>
+              <h3>Strength</h3>
+            </div>
+            <span id="strengthFocus" class="focus-chip">Focus</span>
+          </div>
+          <div id="strengthContent" class="block-content"></div>
+        </article>
+
+        <article class="session-card wod-card">
+          <div class="card-head">
+            <div>
+              <p id="wodDuration" class="eyebrow">Cap 20 minutes</p>
+              <h3 id="workoutHeading">WOD</h3>
+            </div>
+            <span id="wodFormat" class="focus-chip">Format</span>
+          </div>
+          <div id="wodContent" class="block-content"></div>
+        </article>
+      </section>
+
+      <section class="week-overview" aria-label="Week overview">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">This week</p>
+            <h3>Training Map</h3>
+          </div>
+          <span id="weekTheme" class="theme-pill">Theme</span>
+        </div>
+        <div id="weekDays" class="day-list"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
